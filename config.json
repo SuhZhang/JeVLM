@@ -1,0 +1,52 @@
+{
+  "seed": null,
+  "engine": {
+    "max_model_len": 262144,
+    "kv_cache_memory_bytes": 34359738368,
+    "gpu_memory_utilization": 0.88
+  },
+  "methods": {
+    "native": {
+      "sampling": {
+        "max_new_tokens": 131072,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      }
+    },
+    "jevlm_star": {
+      "sampling": {
+        "max_new_tokens": 131072,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      },
+      "pilot": {
+        "start_threshold": 0.3,
+        "continue_threshold": 0.3,
+        "evidence_threshold": 0.1,
+        "decision_interval": 1024
+      }
+    },
+    "jevlm": {
+      "sampling": {
+        "max_new_tokens": 131072,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      },
+      "pilot": {
+        "start_threshold": 0.3,
+        "continue_threshold": 0.9,
+        "evidence_threshold": 0.1,
+        "decision_interval": 1024
+      }
+    }
+  }
+}

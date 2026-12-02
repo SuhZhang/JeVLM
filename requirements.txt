@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cu129
+vllm @ https://github.com/vllm-project/vllm/releases/download/v0.31.0/vllm-0.31.0%2Bcu129-cp38-abi3-manylinux_2_28_x86_64.whl
+torch==2.13.0+cu129
+transformers==5.17.0
+tokenizers==0.23.2
+Pillow==12.3.0
+huggingface_hub==1.33.0

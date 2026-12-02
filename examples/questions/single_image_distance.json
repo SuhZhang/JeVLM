@@ -1,0 +1,27 @@
+{
+  "content": [
+    {
+      "type": "image",
+      "path": "../assets/single_image_distance/01.jpg"
+    },
+    {
+      "type": "text",
+      "text": "Question: Measuring from the closest point of each object, which of these two objects (window, chair) is closer to the trash can?\nOptions:\nA. window\nB. chair\n\nPlease answer with the option's letter from the given choices (e.g., A, B, etc.) directly."
+    }
+  ],
+  "pilot_content": [
+    {
+      "type": "image",
+      "path": "../assets/single_image_distance/01.jpg"
+    },
+    {
+      "type": "text",
+      "text": "Measuring from the closest point of each object, which of these two objects (window, chair) is closer to the trash can?\nA. window\nB. chair"
+    }
+  ],
+  "evidence_domain": "spatial",
+  "add_image_ids": false,
+  "initial_answer_uses_standard_prompt": true,
+  "direct_answer_suffix": "\nAnswer with the option letter only.",
+  "seed": 20261960
+}

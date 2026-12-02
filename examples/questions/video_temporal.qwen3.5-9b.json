@@ -1,0 +1,277 @@
+{
+  "content": [
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/01.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/02.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/03.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/04.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/05.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/06.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/07.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/08.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/09.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/10.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/11.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/12.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/13.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/14.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/15.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/16.png"
+    },
+    {
+      "type": "text",
+      "text": "where is the girl standing when she pulls the boy s hair\nA. beside the toy\nB. chair\nC. behind the lady\nD. on the bed\nE. in front of the baby"
+    }
+  ],
+  "pilot_content": [
+    {
+      "type": "text",
+      "text": "Video 1, frame 1 of 16, time 1.268s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/01.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 2 of 16, time 3.837s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/02.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 3 of 16, time 6.373s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/03.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 4 of 16, time 8.942s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/04.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 5 of 16, time 11.478s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/05.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 6 of 16, time 14.047s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/06.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 7 of 16, time 16.617s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/07.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 8 of 16, time 19.152s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/08.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 9 of 16, time 21.722s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/09.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 10 of 16, time 24.291s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/10.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 11 of 16, time 26.827s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/11.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 12 of 16, time 29.396s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/12.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 13 of 16, time 31.965s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/13.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 14 of 16, time 34.501s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/14.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 15 of 16, time 37.070s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/15.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 16 of 16, time 39.606s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_temporal/16.png"
+    },
+    {
+      "type": "text",
+      "text": "where is the girl standing when she pulls the boy s hair\nA. beside the toy\nB. chair\nC. behind the lady\nD. on the bed\nE. in front of the baby"
+    }
+  ],
+  "evidence_domain": "visual",
+  "add_image_ids": true,
+  "initial_answer_uses_standard_prompt": false,
+  "direct_answer_suffix": "\nYour final answer must contain only the letter of the correct option.",
+  "seed": 20261319,
+  "frames": [
+    {
+      "frame_slot": 1,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 2,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 3,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 4,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 5,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 6,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 7,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 8,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 9,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 10,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 11,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 12,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 13,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 14,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 15,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 16,
+      "video_index": 1
+    }
+  ]
+}

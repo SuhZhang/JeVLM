@@ -1,0 +1,21 @@
+{
+  "content": [
+    {
+      "type": "image",
+      "path": "../assets/functional_correspondence/01.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/functional_correspondence/02.png"
+    },
+    {
+      "type": "text",
+      "text": "Humans can find corresponding points for the same action between different objects. For instance, if a person uses a pot versus a hammer to \"Mash Pound\", then the handle of the pot will be the corresponding point to the handle of the hammer because they serve the same function for the action -- to hold; and the bottom of the pot will be the corresponding point to the face of the hammer because they both mash the other object.\nGiven the following two images, a reference point is annotated on the first image, labeled with REF. You are given multiple red-circled points on the right image, choices of \"A, B, C, D\" are drawn beside each circle. Select from the choices on the second image and find the corresponding point for the reference point, if we use both items for the action: \"Scrape\". Which point is corresponding to the reference point?\nSelect from the following choices.\n(A) Point A\n(B) Point B\n(C) Point C\n(D) Point D"
+    }
+  ],
+  "evidence_domain": "spatial",
+  "add_image_ids": true,
+  "initial_answer_uses_standard_prompt": false,
+  "direct_answer_suffix": "\nYour final answer must contain only the letter of the correct option.",
+  "seed": 20261505
+}

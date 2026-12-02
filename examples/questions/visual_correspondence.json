@@ -1,0 +1,21 @@
+{
+  "content": [
+    {
+      "type": "image",
+      "path": "../assets/visual_correspondence/01.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/visual_correspondence/02.png"
+    },
+    {
+      "type": "text",
+      "text": "A point is circled on the first image, labeled with REF. We change the camera position or lighting and shoot the second image. You are given multiple red-circled points on the second image, choices of \"A, B, C, D\" are drawn beside each circle. Which point on the second image corresponds to the point in the first image? Select from the following options.\n(A) Point A\n(B) Point B\n(C) Point C\n(D) Point D"
+    }
+  ],
+  "evidence_domain": "spatial",
+  "add_image_ids": true,
+  "initial_answer_uses_standard_prompt": false,
+  "direct_answer_suffix": "\nYour final answer must contain only the letter of the correct option.",
+  "seed": 20262695
+}

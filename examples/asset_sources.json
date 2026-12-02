@@ -1,0 +1,84 @@
+[
+  {
+    "example": "single_image_distance",
+    "dataset": "SPBench",
+    "source": "https://github.com/ZJU-REAL/SpatialLadder",
+    "files": [
+      "assets/single_image_distance/01.jpg"
+    ]
+  },
+  {
+    "example": "multi_view_rotation",
+    "dataset": "MindCube",
+    "source": "https://huggingface.co/datasets/MLL-Lab/MindCube",
+    "files": [
+      "assets/multi_view_rotation/01.png",
+      "assets/multi_view_rotation/02.png",
+      "assets/multi_view_rotation/03.png"
+    ]
+  },
+  {
+    "example": "visual_correspondence",
+    "dataset": "BLINK",
+    "source": "https://zeyofu.github.io/blink/",
+    "files": [
+      "assets/visual_correspondence/01.png",
+      "assets/visual_correspondence/02.png"
+    ]
+  },
+  {
+    "example": "functional_correspondence",
+    "dataset": "BLINK",
+    "source": "https://zeyofu.github.io/blink/",
+    "files": [
+      "assets/functional_correspondence/01.png",
+      "assets/functional_correspondence/02.png"
+    ]
+  },
+  {
+    "example": "video_motion",
+    "dataset": "MVBench",
+    "source": "https://github.com/OpenGVLab/Ask-Anything/tree/main/video_chat2",
+    "files": [
+      "assets/video_motion/01.png",
+      "assets/video_motion/02.png",
+      "assets/video_motion/03.png",
+      "assets/video_motion/04.png",
+      "assets/video_motion/05.png",
+      "assets/video_motion/06.png",
+      "assets/video_motion/07.png",
+      "assets/video_motion/08.png",
+      "assets/video_motion/09.png",
+      "assets/video_motion/10.png",
+      "assets/video_motion/11.png",
+      "assets/video_motion/12.png",
+      "assets/video_motion/13.png",
+      "assets/video_motion/14.png",
+      "assets/video_motion/15.png",
+      "assets/video_motion/16.png"
+    ]
+  },
+  {
+    "example": "video_temporal",
+    "dataset": "NExT-QA",
+    "source": "https://github.com/doc-doc/NExT-QA",
+    "files": [
+      "assets/video_temporal/01.png",
+      "assets/video_temporal/02.png",
+      "assets/video_temporal/03.png",
+      "assets/video_temporal/04.png",
+      "assets/video_temporal/05.png",
+      "assets/video_temporal/06.png",
+      "assets/video_temporal/07.png",
+      "assets/video_temporal/08.png",
+      "assets/video_temporal/09.png",
+      "assets/video_temporal/10.png",
+      "assets/video_temporal/11.png",
+      "assets/video_temporal/12.png",
+      "assets/video_temporal/13.png",
+      "assets/video_temporal/14.png",
+      "assets/video_temporal/15.png",
+      "assets/video_temporal/16.png"
+    ]
+  }
+]

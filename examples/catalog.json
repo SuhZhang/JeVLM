@@ -1,0 +1,56 @@
+[
+  {
+    "name": "single_image_distance",
+    "input_profile": "image",
+    "inputs": {
+      "qwen3.8-27b-fp8": "questions/single_image_distance.json",
+      "qwen3.5-9b": "questions/single_image_distance.json",
+      "gemma-4-12b-it": "questions/single_image_distance.json"
+    }
+  },
+  {
+    "name": "multi_view_rotation",
+    "input_profile": "image",
+    "inputs": {
+      "qwen3.8-27b-fp8": "questions/multi_view_rotation.json",
+      "qwen3.5-9b": "questions/multi_view_rotation.json",
+      "gemma-4-12b-it": "questions/multi_view_rotation.json"
+    }
+  },
+  {
+    "name": "visual_correspondence",
+    "input_profile": "image",
+    "inputs": {
+      "qwen3.8-27b-fp8": "questions/visual_correspondence.json",
+      "qwen3.5-9b": "questions/visual_correspondence.json",
+      "gemma-4-12b-it": "questions/visual_correspondence.json"
+    }
+  },
+  {
+    "name": "functional_correspondence",
+    "input_profile": "image",
+    "inputs": {
+      "qwen3.8-27b-fp8": "questions/functional_correspondence.json",
+      "qwen3.5-9b": "questions/functional_correspondence.json",
+      "gemma-4-12b-it": "questions/functional_correspondence.json"
+    }
+  },
+  {
+    "name": "video_motion",
+    "input_profile": "video",
+    "inputs": {
+      "qwen3.8-27b-fp8": "questions/video_motion.json",
+      "qwen3.5-9b": "questions/video_motion.qwen3.5-9b.json",
+      "gemma-4-12b-it": "questions/video_motion.json"
+    }
+  },
+  {
+    "name": "video_temporal",
+    "input_profile": "video",
+    "inputs": {
+      "qwen3.8-27b-fp8": "questions/video_temporal.json",
+      "qwen3.5-9b": "questions/video_temporal.qwen3.5-9b.json",
+      "gemma-4-12b-it": "questions/video_temporal.json"
+    }
+  }
+]

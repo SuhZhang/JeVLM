@@ -1,0 +1,43 @@
+{
+  "content": [
+    {
+      "type": "image",
+      "path": "../assets/multi_view_rotation/01.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/multi_view_rotation/02.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/multi_view_rotation/03.png"
+    },
+    {
+      "type": "text",
+      "text": "[Task]\nYour task is to analyze the spatial arrangement of objects in the scene by examining the provided images, which show the scene from different viewpoints.\n[Answer Instruction]\nYou only need to provide *ONE* correct answer selecting from the options listed below. For example, if you think the correct answer is 'A. Above' from 'A. Above B. Under C. Front D. Behind', your response should **only** be '<answer>A. Above</answer>'.\n\n[Question]\nThese three images (image 1, 2, and 3) show the same scene from three different viewpoints. The image 2 was taken after turning the camera 90 degrees to the right (clockwise) from the position of image 1. For image 3, the camera was turned another 90 degrees right, so it's basically facing the opposite direction of image 1. Based on these three images: If I am standing at the same spot and facing the same direction as shown in image 1, then I turn 180 degrees around, what is to my left? A. Door B. Wardrobes C. Window"
+    }
+  ],
+  "pilot_content": [
+    {
+      "type": "image",
+      "path": "../assets/multi_view_rotation/01.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/multi_view_rotation/02.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/multi_view_rotation/03.png"
+    },
+    {
+      "type": "text",
+      "text": "These three images (image 1, 2, and 3) show the same scene from three different viewpoints. The image 2 was taken after turning the camera 90 degrees to the right (clockwise) from the position of image 1. For image 3, the camera was turned another 90 degrees right, so it's basically facing the opposite direction of image 1. Based on these three images: If I am standing at the same spot and facing the same direction as shown in image 1, then I turn 180 degrees around, what is to my left? A. Door B. Wardrobes C. Window"
+    }
+  ],
+  "evidence_domain": "spatial",
+  "add_image_ids": true,
+  "initial_answer_uses_standard_prompt": false,
+  "direct_answer_suffix": "\nYour final answer must contain only the letter of the correct option.",
+  "seed": 20261744
+}

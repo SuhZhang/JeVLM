@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jevlm"
+version = "0.1.0"
+description = "Pilot and Jet inference with one frozen vision-language model"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.13"
+dependencies = ["Pillow==12.3.0", "transformers==5.17.0", "vllm==0.31.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

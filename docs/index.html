@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fbff">
+  <meta name="description" content="JeVLM uses a single frozen vision-language model to decide when to reason and which visual evidence to add as an answer unfolds.">
+  <title>JeVLM · System 1.5 Made Easy for VLMs</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="brand" href="#top" aria-label="JeVLM home">JeVLM</a>
+      <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button>
+      <nav id="primary-nav" aria-label="Main navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#motivation">Motivation</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#illustration">Illustration</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+      <a class="nav-lab" href="https://sites.google.com/site/sitexinchaowang/" target="_blank" rel="noopener">xML Lab @ NUS</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="paper-title">
+      <div class="hero-inner">
+        <h1 id="paper-title">JeVLM: System 1.5 Made Easy for VLMs</h1>
+        <p class="authors"><a href="mailto:suhzhang001@gmail.com">Shihua Zhang</a>, <a href="mailto:haiquanlu@u.nus.edu">Haiquan Lu</a>, <a href="mailto:xinchao@nus.edu.sg" aria-describedby="corresponding-author">Xinchao Wang<sup aria-hidden="true" title="Corresponding author">*</sup></a></p>
+        <p class="affiliation"><a href="https://sites.google.com/site/sitexinchaowang/" target="_blank" rel="noopener">xML Lab</a>, Department of Electrical and Computer Engineering<span>, </span><span class="university">National University of Singapore</span></p>
+        <p class="author-note" id="corresponding-author"><span aria-hidden="true">*</span> Corresponding author</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/SuhZhang/JeVLM/blob/master/assets/JeVLM.pdf" target="_blank" rel="noopener"><i class="paper-icon" aria-hidden="true"></i>Read paper</a>
+          <a class="button" href="https://github.com/SuhZhang/JeVLM" target="_blank" rel="noopener" aria-label="View code on GitHub"><i class="code-icon" aria-hidden="true"></i>View code</a>
+          <a class="button" href="#results"><i class="chart-icon" aria-hidden="true"></i>Results</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="abstract" id="abstract" aria-labelledby="abstract-title">
+      <div class="shell surface abstract-card">
+        <h2 class="kicker" id="abstract-title">Abstract</h2>
+        <p>
+          Recent System&nbsp;1 models offer fast, intuitive judgments without extended deliberation, while System&nbsp;2 models rely on autoregressive reasoning in vision-language models (VLMs) to tackle complex problems.
+          Rather than treating these two systems separately, we explore whether a single VLM can leverage its own rapid decisions to steer the reasoning process, combining strong performance and high efficiency within a System&nbsp;1.5 framework.
+          In this paper, we introduce <strong>JeVLM</strong>, a simple yet effective paradigm that turns a single frozen VLM into a System&nbsp;1.5 reasoner by interleaving <b>Pilot</b> mode for fast System&nbsp;1-style decisions with <b>Jet</b> mode for deliberate System&nbsp;2-style reasoning and answering, without any additional training or auxiliary models.
+          Specifically, <b>Pilot</b> controls <strong>when to think</strong>, adaptively initiating or terminating chain-of-thought (CoT) to avoid redundant and potentially misleading thinking.
+          It also determines <strong>what to see</strong>, limiting the visual evidence initially delivered to <b>Jet</b> and supplying additional observations as needed.
+          Guided by these decisions from <b>Pilot</b>, <b>Jet</b> reasons or directly answers using the available CoT trace and selected visual evidence.
+          In turn, <b>Jet</b>’s evolving CoT trace informs <b>Pilot</b>’s subsequent decisions, forming a closed-loop <strong>System&nbsp;1.5</strong> process to continuously adapt its own reasoning and visual evidence.
+          Experiments across multiple VLM backbones and visual benchmarks demonstrate that <strong>JeVLM</strong> rivals both System&nbsp;2 CoT and recent System&nbsp;1.5 methods, while offering substantial speedups on these VLM backbones.
+        </p>
+      </div>
+    </section>
+
+    <section class="band soft" id="motivation" aria-labelledby="motivation-title">
+      <div class="shell">
+        <div class="section-intro intro-wide">
+          <p class="kicker">Motivation</p>
+          <h2 id="motivation-title">Can a VLM guide its own reasoning?</h2>
+          <p>To make deliberate reasoning more efficient, JeVLM lets one frozen VLM use its own fast judgments to decide whether to keep thinking (<strong>when to think</strong>) and which visual evidence to add (<strong>what to see</strong>) as its <span class="keep-together">chain of thought unfolds.</span></p>
+        </div>
+        <div class="paradigms surface" role="group" aria-label="Three ways to combine fast judgments and deliberate reasoning">
+          <figure class="paradigm" aria-labelledby="routing-title">
+            <h3 id="routing-title">Routing</h3>
+            <div class="sketch routing" aria-hidden="true">
+              <span class="node neutral">Router</span>
+              <div class="fork-nodes"><span class="node system-one">System 1</span><span class="branch-or">or</span><span class="node system-two">System 2</span></div>
+            </div>
+            <figcaption>A router chooses between fast prediction (System&nbsp;1) and deliberate reasoning (System&nbsp;2).</figcaption>
+          </figure>
+          <figure class="paradigm" aria-labelledby="auxiliary-title">
+            <h3 id="auxiliary-title">Auxiliary control</h3>
+            <div class="sketch auxiliary" aria-hidden="true">
+              <span class="node auxiliary-model">Auxiliary model</span>
+              <span class="aux-exchange"><i class="guidance"></i><i class="feedback"></i></span>
+              <span class="node system-two">System 2 VLM</span>
+            </div>
+            <figcaption>The controller and the System&nbsp;2 VLM are <strong>two distinct models</strong>. The VLM sends its reasoning trace to the controller and receives guidance in return.</figcaption>
+          </figure>
+          <figure class="paradigm ours" aria-labelledby="jevlm-paradigm-title">
+            <h3 id="jevlm-paradigm-title">JeVLM</h3>
+            <div class="sketch closed-loop" aria-hidden="true">
+              <div class="frozen-box"><span class="frozen-label">One frozen VLM</span><div class="loop-nodes"><span class="node pilot-node">Pilot</span><span class="opposing"><i></i><i></i></span><span class="node jet-node">Jet</span></div></div>
+            </div>
+            <figcaption>Pilot and Jet are two modes of <strong class="shared-model">one frozen VLM</strong>. Pilot reads Jet’s trace and decides whether Jet should keep reasoning and which views to add.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="method" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="kicker">Method</p>
+          <h2 id="method-title">How Pilot and Jet work together</h2>
+          <p>Pilot and Jet share one set of frozen weights in a single vLLM engine. Pilot makes fast decisions. Jet uses those decisions to generate a chain of thought (CoT) or answer directly.</p>
+        </div>
+        <div class="method-surface surface">
+          <div class="roles">
+            <article><h3>Pilot makes two decisions</h3><p>Pilot sees the question, all views, and Jet’s trace. Its <strong>Reasoning Gate</strong> decides whether Jet should keep thinking, and its <strong>Evidence Selector</strong> chooses which views to add.</p></article>
+            <article><h3>Jet reasons or answers</h3><p>Jet uses the selected views to reason or answer directly. If a segment ends while Jet is still reasoning, it sends its trace back to Pilot.</p></article>
+          </div>
+          <figure class="method-figure">
+            <a href="assets/framework.png" target="_blank" rel="noopener" aria-label="Open the full-size JeVLM framework figure"><img src="assets/framework.png" width="2250" height="576" loading="lazy" alt="The Reasoning Gate chooses between reasoning and answering. The Evidence Selector sends useful views to Jet. Jet returns its trace to Pilot or produces an answer."></a>
+            <figcaption>Pilot can add visual evidence whether it asks Jet to keep reasoning or to answer directly. Jet retains the views it has already received.</figcaption>
+          </figure>
+          <details class="disclosure threshold-note"><summary>How do JeVLM and JeVLM* differ?</summary><div><p>Both use the same initial gate and evidence selector. <strong>JeVLM*</strong> allows reasoning to continue more readily in later rounds. <strong>JeVLM</strong> uses a higher threshold for continuing, which tends to shorten the trace.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band soft" id="results" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="kicker">Results</p>
+          <h2 id="results-title">Answer quality and latency across three VLM backbones</h2>
+          <p>We evaluate JeVLM on six video and four image benchmarks. The plots show the mean benchmark score and the mean time per question for each inference configuration.</p>
+        </div>
+        <figure class="frontier surface">
+          <figcaption>
+            <h3>A new Pareto frontier</h3>
+            <p>Across ten benchmarks on <span class="keep-together">Qwen3.8-27B-FP8</span>, <strong>JeVLM*</strong> averages 70.74 points and 76.65 seconds per question. <strong>JeVLM</strong> averages 69.14 points and 58.69 seconds. Among the seven methods, JeVLM* scores highest <span class="keep-together">and JeVLM answers fastest.</span></p>
+          </figcaption>
+          <div class="frontier-plot">
+            <a href="assets/figure1d.svg" target="_blank" rel="noopener" aria-label="Open the full-size Qwen3.8-27B-FP8 score–latency curve"><img src="assets/figure1d.svg" width="956" height="490" loading="lazy" alt="Mean score and latency across ten benchmarks on Qwen3.8-27B-FP8. JeVLM* scores 70.74 at 76.65 seconds per question. JeVLM scores 69.14 at 58.69 seconds. The score axis has a break above 62."></a>
+            <small>We vary JeVLM’s threshold for reasoning past round one to trace the red Pareto frontier.</small>
+          </div>
+        </figure>
+        <div class="results-frame" id="backbone-comparison">
+          <div class="results-heading"><h3>Lower mean latency on all three backbones</h3></div>
+          <p class="overview-copy">On all three backbones, <strong>JeVLM</strong> has the lowest mean latency and a higher mean score than
+            <span class="method-ref"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/8df90a1440ce782d1f5607b7a38f2531-Abstract-Conference.html" target="_blank" rel="noopener">DEER</a> <small>(ICLR 2026)</small></span>,
+            <span class="method-ref"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/1eeacdf8770e6dd5164cdeec8bcfa8cc-Abstract-Conference.html" target="_blank" rel="noopener">TrimR</a> <small>(ICLR 2026)</small></span>,
+            <span class="method-ref"><a href="https://arxiv.org/abs/2610.26793" target="_blank" rel="noopener">SOMA</a> <small>(arXiv 2026)</small></span>, and
+            <span class="method-ref"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/6c294f059e3d77d58dbb8fe48f21fe00-Abstract-Conference.html" target="_blank" rel="noopener">VTS-V</a> <small>(NeurIPS 2025)</small></span>. <strong>JeVLM*</strong> scores highest among all seven methods.</p>
+          <ul class="plot-legend" aria-label="Plot markers">
+            <li><i class="key-jevlm" aria-hidden="true"></i>JeVLM</li>
+            <li><i class="key-star" aria-hidden="true"></i>JeVLM*</li>
+            <li><i class="key-native" aria-hidden="true"></i>Native CoT</li>
+            <li><i class="key-deer" aria-hidden="true"></i>DEER</li>
+            <li><i class="key-trim" aria-hidden="true"></i>TrimR</li>
+            <li><i class="key-soma" aria-hidden="true"></i>SOMA</li>
+            <li><i class="key-vts" aria-hidden="true"></i>VTS-V</li>
+          </ul>
+          <div class="model-results">
+            <section class="model-result" id="result-q35" aria-labelledby="result-q35-title">
+              <h4 id="result-q35-title">Qwen3.5-9B</h4>
+              <img class="model-plot" src="assets/performance-q35.svg" width="400" height="327" loading="lazy" alt="Mean score versus latency for seven methods on Qwen3.5-9B.">
+              <p class="model-speed"><strong>1.42×</strong> faster</p>
+              <table class="result-table">
+                <caption class="sr-only">Mean score and latency per question on Qwen3.5-9B</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">Score</th><th scope="col">Mean latency</th></tr></thead>
+                <tbody>
+                    <tr class="row-native"><th scope="row">Native CoT</th><td>60.43</td><td>70.90 s</td></tr>
+                    <tr class="row-star"><th scope="row">JeVLM*</th><td>61.97</td><td>58.63 s</td></tr>
+                    <tr class="row-ours"><th scope="row">JeVLM</th><td>61.37</td><td>49.87 s</td></tr>
+                </tbody>
+              </table>
+            </section>
+            <section class="model-result" id="result-q38" aria-labelledby="result-q38-title">
+              <h4 id="result-q38-title">Qwen3.8-27B-FP8</h4>
+              <img class="model-plot" src="assets/performance-q38.svg" width="400" height="327" loading="lazy" alt="Mean score versus latency for seven methods on Qwen3.8-27B-FP8.">
+              <p class="model-speed"><strong>1.27×</strong> faster</p>
+              <table class="result-table">
+                <caption class="sr-only">Mean score and latency per question on Qwen3.8-27B-FP8</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">Score</th><th scope="col">Mean latency</th></tr></thead>
+                <tbody>
+                    <tr class="row-native"><th scope="row">Native CoT</th><td>69.17</td><td>74.27 s</td></tr>
+                    <tr class="row-star"><th scope="row">JeVLM*</th><td>70.74</td><td>76.65 s</td></tr>
+                    <tr class="row-ours"><th scope="row">JeVLM</th><td>69.14</td><td>58.69 s</td></tr>
+                </tbody>
+              </table>
+            </section>
+            <section class="model-result" id="result-gemma" aria-labelledby="result-gemma-title">
+              <h4 id="result-gemma-title">Gemma4-12B</h4>
+              <img class="model-plot" src="assets/performance-gemma.svg" width="400" height="327" loading="lazy" alt="Mean score versus latency for seven methods on Gemma4-12B.">
+              <p class="model-speed"><strong>8.78×</strong> faster</p>
+              <table class="result-table">
+                <caption class="sr-only">Mean score and latency per question on Gemma4-12B</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">Score</th><th scope="col">Mean latency</th></tr></thead>
+                <tbody>
+                    <tr class="row-native"><th scope="row">Native CoT</th><td>49.41</td><td>371.12 s</td></tr>
+                    <tr class="row-star"><th scope="row">JeVLM*</th><td>53.11</td><td>61.50 s</td></tr>
+                    <tr class="row-ours"><th scope="row">JeVLM</th><td>52.72</td><td>42.29 s</td></tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+          <p class="result-note">Speedups are relative to native CoT. The Qwen3.5-9B latency axis skips 76–165&nbsp;s.</p>
+        </div>
+      <details class="disclosure compare-all"><summary>Benchmarks and scoring</summary><div>
+        <p id="benchmarks"><strong>Video</strong> ·
+          <a href="https://huggingface.co/datasets/OpenGVLab/MVBench" target="_blank" rel="noopener">MVBench</a>,
+          <a href="https://video-mme-v2.netlify.app/" target="_blank" rel="noopener">Video-MME-v2</a>,
+          <a href="https://doc-doc.github.io/docs/nextqa.html" target="_blank" rel="noopener">NExT-QA</a>,
+          <a href="https://egoschema.github.io/" target="_blank" rel="noopener">EgoSchema</a>,
+          <a href="https://huggingface.co/datasets/nyu-visionx/VSI-Bench/viewer/debiased/test" target="_blank" rel="noopener">VSI-Bench-U</a>,
+          <a href="https://huggingface.co/datasets/Journey9ni/vstibench" target="_blank" rel="noopener">VSTI-Bench</a>.<br>
+          <strong>Image</strong> ·
+          <a href="https://huggingface.co/datasets/hongxingli/SPBench" target="_blank" rel="noopener">SPBench</a>,
+          <a href="https://mind-cube.github.io/" target="_blank" rel="noopener">MindCube</a>,
+          <a href="https://zeyofu.github.io/blink/" target="_blank" rel="noopener">BLINK</a>,
+          <a href="https://github.com/embodiedreasoning/ERQA" target="_blank" rel="noopener">ERQA</a>.</p>
+        <p>Each benchmark contributes 400 questions, for 4,000 in total. We use the official metric for each benchmark except Video-MME-v2, where we report per-question accuracy.</p>
+      </div></details>
+      </div>
+    </section>
+
+    <section class="band" id="illustration" aria-labelledby="illustration-title">
+      <div class="shell" id="analysis">
+        <div class="section-intro intro-wide">
+          <p class="kicker">Illustration</p>
+          <h2 id="illustration-title">When to think and what to see</h2>
+          <p>A pair of views can establish a camera’s heading and still leave the answer out of sight. These five cases show how Pilot uses Jet’s reasoning to supply a missing view or video frame, and when Jet can <span class="keep-together">finish on its own.</span></p>
+        </div>
+        <div class="trace surface case-gallery" role="region" aria-label="Reasoning cases">
+          <div class="case-pager" role="group" aria-label="Browse cases" hidden>
+            <button type="button" class="pager-prev" aria-label="Previous case" aria-controls="case-pages"><i aria-hidden="true"></i></button>
+            <span id="case-count" aria-live="polite" aria-atomic="true"><span class="case-position">Case 1 of 5</span><span class="sr-only case-announcement"></span></span>
+            <button type="button" class="pager-next" aria-label="Next case" aria-controls="case-pages"><i aria-hidden="true"></i></button>
+          </div>
+          <div id="case-pages">
+            <article class="case-page" id="example" aria-labelledby="trace-title">
+              <header class="case-head">
+                <p class="case-source"><span class="case-dataset">MindCube</span><span class="case-backbone">Gemma4-12B</span></p>
+                <h3 id="trace-title">Finding the view behind the observer</h3>
+              </header>
+              <p class="question">The camera turns 90° right between successive views. Starting from view 2, you turn 90° left. <strong>What is behind you?</strong></p>
+              <div class="case-layout">
+                <div class="case-evidence">
+                  <div id="film" class="film film-views" role="group" aria-label="Visual evidence in source order">
+                    <figure>
+                      <div class="frame"><img src="assets/mindcube-view-1.webp" loading="lazy" width="1296" height="968" alt="An open white door leads into another room."></div>
+                      <figcaption>View 1 <span>0°</span></figcaption>
+                    </figure>
+                    <figure>
+                      <div class="frame"><img src="assets/mindcube-view-2.webp" loading="lazy" width="1296" height="968" alt="A blue bedside table stands at the edge of the bed."></div>
+                      <figcaption>View 2 <span>90°</span></figcaption>
+                    </figure>
+                    <figure data-added>
+                      <div class="frame"><img src="assets/mindcube-view-3.webp" loading="lazy" width="1296" height="968" alt="A red blanket lies on the bed opposite the doorway."><span class="held" aria-hidden="true">Held back</span></div>
+                      <figcaption>View 3 <span>180°</span></figcaption>
+                    </figure>
+                  </div>
+
+                </div>
+                <div class="case-rounds">
+                  <div class="trace-controls" role="tablist" aria-label="Reasoning rounds" hidden>
+                    <button type="button" role="tab" id="step-tab-1" aria-controls="step-1" aria-selected="true">1 · Start</button>
+                    <button type="button" role="tab" id="step-tab-2" aria-controls="step-2" aria-selected="false">2 · Add a view</button>
+                    <button type="button" role="tab" id="step-tab-3" aria-controls="step-3" aria-selected="false">3 · Answer</button>
+                  </div>
+                  <div class="trace-reading">
+                    <p role="tabpanel" id="step-1" tabindex="0" aria-labelledby="step-tab-1"><span class="static-round">Round 1. </span>Pilot gives Jet views 1 and 2. Jet works out that the left turn brings the observer back to the heading of view 1. It needs the opposite view to identify what is behind.</p>
+                    <p role="tabpanel" id="step-2" tabindex="0" aria-labelledby="step-tab-2"><span class="static-round">Round 2. </span>Pilot adds view 3 and lets Jet keep reasoning. Jet now identifies the bed and red blanket in the direction opposite view 1.</p>
+                    <p role="tabpanel" id="step-3" tabindex="0" aria-labelledby="step-tab-3"><span class="static-round">Round 3. </span>Pilot chooses direct answering. Jet uses the three views and its accumulated reasoning to answer <strong>A. Bed and red blanket.</strong></p>
+                  </div>
+                </div>
+              </div>
+              <div class="case-outcome">
+                <table class="case-table">
+                  <caption>Answers on this question</caption>
+                  <thead><tr><th scope="col">Method</th><th scope="col">Answer</th><th scope="col">Output tokens</th><th scope="col">Latency</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Native CoT</th><td>B. Bedside table <span class="verdict">Incorrect</span></td><td>22.88k</td><td>409.84 s</td></tr>
+                    <tr class="row-ours"><th scope="row">JeVLM</th><td>A. Bed and red blanket <span class="verdict">Correct</span></td><td>2.06k</td><td>29.30 s</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="case-page" id="similarity" aria-labelledby="similarity-title">
+              <header class="case-head">
+                <p class="case-source"><span class="case-dataset">BLINK</span><span class="case-backbone">Gemma4-12B</span></p>
+                <h3 id="similarity-title">Comparing two poodles with a reference</h3>
+              </header>
+              <p class="question">Image 1 is the reference. <strong>Which looks more similar to it, image 2 or image 3?</strong></p>
+              <div class="case-layout">
+                <div class="case-evidence">
+                  <div class="film film-square" role="group" aria-label="Visual evidence in source order">
+                    <figure>
+                      <div class="frame"><img src="assets/cases/blink-image-1.webp" loading="lazy" width="768" height="768" alt="The reference poodle has a reddish coat and a close trim."></div>
+                      <figcaption>Image 1 <span>Reference</span></figcaption>
+                    </figure>
+                    <figure>
+                      <div class="frame"><img src="assets/cases/blink-image-2.webp" loading="lazy" width="768" height="768" alt="A poodle with a reddish coat and a round, fluffy face."></div>
+                      <figcaption>Image 2</figcaption>
+                    </figure>
+                    <figure data-added>
+                      <div class="frame"><img src="assets/cases/blink-image-3.webp" loading="lazy" width="768" height="768" alt="A black poodle with a fluffy coat."><span class="held" aria-hidden="true">Held back</span></div>
+                      <figcaption>Image 3</figcaption>
+                    </figure>
+                  </div>
+
+                </div>
+                <div class="case-rounds">
+                  <div class="trace-controls" role="tablist" aria-label="Reasoning rounds" hidden>
+                    <button type="button" role="tab" id="similarity-step-tab-1" aria-controls="similarity-step-1" aria-selected="true">1 · Start</button>
+                    <button type="button" role="tab" id="similarity-step-tab-2" aria-controls="similarity-step-2" aria-selected="false">2 · Add &amp; answer</button>
+                  </div>
+                  <div class="trace-reading">
+                    <p role="tabpanel" id="similarity-step-1" tabindex="0" aria-labelledby="similarity-step-tab-1"><span class="static-round">Round 1. </span>Pilot sends the reference and image 2. Jet notices differences in grooming and pose. It still needs the other candidate to make the comparison.</p>
+                    <p role="tabpanel" id="similarity-step-2" tabindex="0" aria-labelledby="similarity-step-tab-2"><span class="static-round">Round 2. </span>Pilot adds image 3. Its black coat makes the shared reddish color of images 1 and 2 decisive. Jet finishes in this reasoning round and answers <strong>A. The second image.</strong></p>
+                  </div>
+                </div>
+              </div>
+              <div class="case-outcome">
+                <table class="case-table">
+                  <caption>Answers on this question</caption>
+                  <thead><tr><th scope="col">Method</th><th scope="col">Answer</th><th scope="col">Output tokens</th><th scope="col">Latency</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Native CoT</th><td>A. The second image <span class="verdict">Correct</span></td><td>2,620</td><td>36.20 s</td></tr>
+                    <tr class="row-ours"><th scope="row">JeVLM</th><td>A. The second image <span class="verdict">Correct</span></td><td>1,706</td><td>23.75 s</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="case-page" id="crop" aria-labelledby="crop-title">
+              <header class="case-head">
+                <p class="case-source"><span class="case-dataset">ERQA</span><span class="case-backbone">Gemma4-12B</span></p>
+                <h3 id="crop-title">Looking just outside a cropped view</h3>
+              </header>
+              <p class="question"><strong>What lies just outside the left edge of image 2 at the marked point?</strong></p>
+              <div class="case-layout">
+                <div class="case-evidence">
+                  <div class="film film-pair" role="group" aria-label="Visual evidence in source order">
+                    <figure data-added>
+                      <div class="frame"><img src="assets/cases/erqa-wide.webp" loading="lazy" width="796" height="600" alt="The wide view shows shoes on a rug to the left of the tray table."><i class="source-mark mark-wide" aria-hidden="true"></i><span class="held" aria-hidden="true">Held back</span></div>
+                      <figcaption>Image 1 <span>Wide view</span></figcaption>
+                    </figure>
+                    <figure>
+                      <div class="frame"><img src="assets/cases/erqa-crop.webp" loading="lazy" width="796" height="600" alt="A crop of the tray table marks a point at its extreme left edge."><i class="source-mark mark-crop" aria-hidden="true"></i></div>
+                      <figcaption>Image 2 <span>Crop</span></figcaption>
+                    </figure>
+                  </div>
+                  <p class="film-note">The boxes mark the queried point in image 2 and the corresponding area in image 1.</p>
+                </div>
+                <div class="case-rounds">
+                  <div class="trace-controls" role="tablist" aria-label="Reasoning rounds" hidden>
+                    <button type="button" role="tab" id="crop-step-tab-1" aria-controls="crop-step-1" aria-selected="true">1 · Start</button>
+                    <button type="button" role="tab" id="crop-step-tab-2" aria-controls="crop-step-2" aria-selected="false">2 · Add a view</button>
+                    <button type="button" role="tab" id="crop-step-tab-3" aria-controls="crop-step-3" aria-selected="false">3 · Answer</button>
+                  </div>
+                  <div class="trace-reading">
+                    <p role="tabpanel" id="crop-step-1" tabindex="0" aria-labelledby="crop-step-tab-1"><span class="static-round">Round 1. </span>Pilot sends the cropped image 2. Jet can locate the queried edge, but the object beyond it is off-screen. Stairs are one possibility it considers.</p>
+                    <p role="tabpanel" id="crop-step-2" tabindex="0" aria-labelledby="crop-step-tab-2"><span class="static-round">Round 2. </span>Pilot supplies the wide view, image 1. Jet finds the same tray table in both images. Just beyond the crop’s left edge are shoes on a rug.</p>
+                    <p role="tabpanel" id="crop-step-3" tabindex="0" aria-labelledby="crop-step-tab-3"><span class="static-round">Round 3. </span>Pilot closes the gate on the third round. Jet answers <strong>A. Shoes on rug.</strong> JeVLM finishes in 28.41 seconds. Native CoT selects the stairs in 13.66 seconds.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="case-outcome">
+                <table class="case-table">
+                  <caption>Answers on this question</caption>
+                  <thead><tr><th scope="col">Method</th><th scope="col">Answer</th><th scope="col">Output tokens</th><th scope="col">Latency</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Native CoT</th><td>D. Stairs <span class="verdict">Incorrect</span></td><td>1,016</td><td>13.66 s</td></tr>
+                    <tr class="row-ours"><th scope="row">JeVLM</th><td>A. Shoes on rug <span class="verdict">Correct</span></td><td>2,055</td><td>28.41 s</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="case-page" id="push" aria-labelledby="push-title">
+              <header class="case-head">
+                <p class="case-source"><span class="case-dataset">MVBench</span><span class="case-backbone">Qwen3.8-27B-FP8</span></p>
+                <h3 id="push-title">Was the object pushed or lifted?</h3>
+              </header>
+              <p class="question">A hand reaches toward a green object on a table. <strong>Which action does the video show?</strong></p>
+              <div class="case-layout">
+                <div class="case-evidence">
+                  <div class="film film-video" role="group" aria-label="Visual evidence in source order">
+                    <figure>
+                      <div class="frame"><img src="assets/cases/push-frame-1.webp" loading="lazy" width="427" height="240" alt="A hand reaches toward the green object on the table."></div>
+                      <figcaption>Frame 1</figcaption>
+                    </figure>
+                    <figure>
+                      <div class="frame"><img src="assets/cases/push-frame-5.webp" loading="lazy" width="427" height="240" alt="The green object extends beyond the table edge beside the hand."></div>
+                      <figcaption>Frame 5</figcaption>
+                    </figure>
+                    <figure data-added>
+                      <div class="frame"><img src="assets/cases/push-frame-7.webp" loading="lazy" width="427" height="240" alt="The green object tilts diagonally down from the edge."><span class="held" aria-hidden="true">Held back</span></div>
+                      <figcaption>Frame 7</figcaption>
+                    </figure>
+                    <figure data-added>
+                      <div class="frame"><img src="assets/cases/push-frame-9.webp" loading="lazy" width="427" height="240" alt="The object falls below the table edge on the right."><span class="held" aria-hidden="true">Held back</span></div>
+                      <figcaption>Frame 9</figcaption>
+                    </figure>
+                    <figure>
+                      <div class="frame"><img src="assets/cases/push-frame-15.webp" loading="lazy" width="427" height="240" alt="The green object is no longer visible on the tabletop."></div>
+                      <figcaption>Frame 15</figcaption>
+                    </figure>
+                  </div>
+                  <p class="film-note">Jet receives five of the 16 sampled frames across the two rounds.</p>
+                </div>
+                <div class="case-rounds">
+                  <div class="trace-controls" role="tablist" aria-label="Reasoning rounds" hidden>
+                    <button type="button" role="tab" id="push-step-tab-1" aria-controls="push-step-1" aria-selected="true">1 · Start</button>
+                    <button type="button" role="tab" id="push-step-tab-2" aria-controls="push-step-2" aria-selected="false">2 · Add &amp; answer</button>
+                  </div>
+                  <div class="trace-reading">
+                    <p role="tabpanel" id="push-step-1" tabindex="0" aria-labelledby="push-step-tab-1"><span class="static-round">Round 1. </span>Pilot selects frames 1, 5, and 15. Jet sees the hand approach and the object disappear, but those frames leave open whether the hand lifted it.</p>
+                    <p role="tabpanel" id="push-step-2" tabindex="0" aria-labelledby="push-step-tab-2"><span class="static-round">Round 2. </span>Pilot adds the intervening frames 7 and 9. Jet sees the object tilt, then fall past the edge after the hand swipes right. It finishes in this round with <strong>A. Pushing something so that it falls off the table.</strong></p>
+                  </div>
+                </div>
+              </div>
+              <div class="case-outcome">
+                <table class="case-table">
+                  <caption>Answers on this question</caption>
+                  <thead><tr><th scope="col">Method</th><th scope="col">Answer</th><th scope="col">Output tokens</th><th scope="col">Latency</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Native CoT</th><td>A. Pushed it off the table <span class="verdict">Correct</span></td><td>2,393</td><td>34.00 s</td></tr>
+                    <tr class="row-ours"><th scope="row">JeVLM</th><td>A. Pushed it off the table <span class="verdict">Correct</span></td><td>1,458</td><td>20.89 s</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="case-page" id="blanket" aria-labelledby="blanket-title">
+              <header class="case-head">
+                <p class="case-source"><span class="case-dataset">MVBench</span><span class="case-backbone">Qwen3.8-27B-FP8</span></p>
+                <h3 id="blanket-title">Recognizing what the person picked up</h3>
+              </header>
+              <p class="question"><strong>What did the person take after sitting down on the floor?</strong></p>
+              <div class="case-layout">
+                <div class="case-evidence">
+                  <div class="film film-video" role="group" aria-label="Visual evidence in source order">
+                    <figure>
+                      <div class="frame"><img src="assets/cases/blanket-frame-10.webp" loading="lazy" width="480" height="270" alt="The seated person reaches toward a dark item by the table."></div>
+                      <figcaption>Frame 10</figcaption>
+                    </figure>
+                    <figure data-added>
+                      <div class="frame"><img src="assets/cases/blanket-frame-11.webp" loading="lazy" width="480" height="270" alt="The dark fabric drapes over the edge of the white table."><span class="held" aria-hidden="true">Held back</span></div>
+                      <figcaption>Frame 11</figcaption>
+                    </figure>
+                    <figure>
+                      <div class="frame"><img src="assets/cases/blanket-frame-14.webp" loading="lazy" width="480" height="270" alt="The person gathers the dark material in front of them."></div>
+                      <figcaption>Frame 14</figcaption>
+                    </figure>
+                    <figure>
+                      <div class="frame"><img src="assets/cases/blanket-frame-15.webp" loading="lazy" width="480" height="270" alt="The gathered material shows dark and green folds."></div>
+                      <figcaption>Frame 15</figcaption>
+                    </figure>
+                    <figure data-added>
+                      <div class="frame"><img src="assets/cases/blanket-frame-16.webp" loading="lazy" width="480" height="270" alt="The fabric billows outward as the person lifts it."><span class="held" aria-hidden="true">Held back</span></div>
+                      <figcaption>Frame 16</figcaption>
+                    </figure>
+                  </div>
+                  <p class="film-note">Jet receives five of the 16 sampled frames across the two rounds.</p>
+                </div>
+                <div class="case-rounds">
+                  <div class="trace-controls" role="tablist" aria-label="Reasoning rounds" hidden>
+                    <button type="button" role="tab" id="blanket-step-tab-1" aria-controls="blanket-step-1" aria-selected="true">1 · Start</button>
+                    <button type="button" role="tab" id="blanket-step-tab-2" aria-controls="blanket-step-2" aria-selected="false">2 · Add &amp; answer</button>
+                  </div>
+                  <div class="trace-reading">
+                    <p role="tabpanel" id="blanket-step-1" tabindex="0" aria-labelledby="blanket-step-tab-1"><span class="static-round">Round 1. </span>Pilot selects frames 10, 14, and 15. The dark material is bunched up, so Jet considers both a bag and a blanket.</p>
+                    <p role="tabpanel" id="blanket-step-2" tabindex="0" aria-labelledby="blanket-step-tab-2"><span class="static-round">Round 2. </span>Pilot adds frames 11 and 16. The material drapes over the table, then billows as it is lifted. Jet finishes in this reasoning round and answers <strong>C. Took the blanket.</strong></p>
+                  </div>
+                </div>
+              </div>
+              <div class="case-outcome">
+                <table class="case-table">
+                  <caption>Answers on this question</caption>
+                  <thead><tr><th scope="col">Method</th><th scope="col">Answer</th><th scope="col">Output tokens</th><th scope="col">Latency</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Native CoT</th><td>C. Took the blanket <span class="verdict">Correct</span></td><td>1,636</td><td>23.46 s</td></tr>
+                    <tr class="row-ours"><th scope="row">JeVLM</th><td>C. Took the blanket <span class="verdict">Correct</span></td><td>1,440</td><td>21.34 s</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band soft citation" id="bibtex" aria-labelledby="bibtex-title">
+      <div class="shell">
+        <div class="section-intro"><h2 id="bibtex-title">BibTeX</h2></div>
+        <pre class="surface"><code id="bibtex-entry">@misc{zhang2026jevlm,
+  title  = {{JeVLM}: System 1.5 Made Easy for {VLMs}},
+  author = {Zhang, Shihua and Lu, Haiquan and Wang, Xinchao},
+  year   = {2026},
+  url    = {https://github.com/SuhZhang/JeVLM}
+}</code></pre>
+        <div class="citation-actions" hidden>
+          <button class="button" type="button">Copy BibTeX</button>
+          <p role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="footer">
+    <div class="shell footer-inner">
+      <a class="footer-code" href="https://github.com/SuhZhang/JeVLM" target="_blank" rel="noopener" aria-label="JeVLM repository on GitHub">
+        <img src="assets/github-mark.png" width="40" height="40" alt="">
+      </a>
+      <p class="footer-title">JeVLM: System 1.5 Made Easy for VLMs</p>
+      <p class="footer-meta"><span>xML Lab, National University of Singapore</span><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>

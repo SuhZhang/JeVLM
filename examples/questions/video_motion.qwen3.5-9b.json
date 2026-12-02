@@ -1,0 +1,277 @@
+{
+  "content": [
+    {
+      "type": "image",
+      "path": "../assets/video_motion/01.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/02.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/03.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/04.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/05.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/06.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/07.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/08.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/09.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/10.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/11.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/12.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/13.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/14.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/15.png"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/16.png"
+    },
+    {
+      "type": "text",
+      "text": "Carefully watch the video and pay attention to the cause and sequence of events, the detail and movement of objects, and the action and pose of persons. Based on your observations, select the best option that accurately addresses the question.\nQuestion: What direction is the red sphere moving in within the video?\nOptions:\n(A) The object is stationary.\n(B) Up and to the left.\n(C) Down and to the left.\n(D) Up and to the right.\nOnly give the best option."
+    }
+  ],
+  "pilot_content": [
+    {
+      "type": "text",
+      "text": "Video 1, frame 1 of 16, time 0.120s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/01.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 2 of 16, time 0.440s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/02.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 3 of 16, time 0.760s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/03.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 4 of 16, time 1.080s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/04.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 5 of 16, time 1.400s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/05.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 6 of 16, time 1.720s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/06.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 7 of 16, time 2.040s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/07.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 8 of 16, time 2.360s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/08.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 9 of 16, time 2.680s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/09.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 10 of 16, time 2.960s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/10.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 11 of 16, time 3.280s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/11.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 12 of 16, time 3.600s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/12.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 13 of 16, time 3.920s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/13.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 14 of 16, time 4.240s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/14.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 15 of 16, time 4.560s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/15.png"
+    },
+    {
+      "type": "text",
+      "text": "Video 1, frame 16 of 16, time 4.880s:\n"
+    },
+    {
+      "type": "image",
+      "path": "../assets/video_motion/16.png"
+    },
+    {
+      "type": "text",
+      "text": "What direction is the red sphere moving in within the video?\nA. The object is stationary.\nB. Up and to the left.\nC. Down and to the left.\nD. Up and to the right."
+    }
+  ],
+  "evidence_domain": "visual",
+  "add_image_ids": true,
+  "initial_answer_uses_standard_prompt": false,
+  "direct_answer_suffix": "\nYour final answer must contain only the letter of the correct option.",
+  "seed": 20261052,
+  "frames": [
+    {
+      "frame_slot": 1,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 2,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 3,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 4,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 5,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 6,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 7,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 8,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 9,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 10,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 11,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 12,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 13,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 14,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 15,
+      "video_index": 1
+    },
+    {
+      "frame_slot": 16,
+      "video_index": 1
+    }
+  ]
+}
