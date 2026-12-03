@@ -2,7 +2,7 @@
 
 <div align="center">
   <a href="https://suhzhang.github.io/JeVLM/"><img alt="Project Page" src="assets/project-page.svg" height="20" /></a>
-  <a href="assets/JeVLM.pdf"><img alt="Paper" src="https://img.shields.io/badge/Paper-PDF-B31B1B" height="20" /></a>
+  <a href="https://arxiv.org/abs/2612.04177"><img alt="Paper on arXiv" src="https://img.shields.io/badge/Paper-arXiv-B31B1B" height="20" /></a>
   <a href="https://github.com/SuhZhang/JeVLM"><img alt="Code" src="https://img.shields.io/badge/Code-JeVLM-181717?logo=github" height="20" /></a>
   <a href="#quick-start"><img alt="Quick Start" src="https://img.shields.io/badge/Quick_Start-2563EB" height="20" /></a>
   <a href="#citation"><img alt="Citation" src="https://img.shields.io/badge/Citation-475569" height="20" /></a>
@@ -215,11 +215,11 @@ We compare answer quality and inference latency across three VLM backbones on te
 If you find JeVLM useful for your research, please cite:
 
 ```bibtex
-@misc{zhang2026jevlm,
-  title  = {{JeVLM}: System 1.5 Made Easy for {VLMs}},
-  author = {Zhang, Shihua and Lu, Haiquan and Wang, Xinchao},
-  year   = {2026},
-  url    = {https://github.com/SuhZhang/JeVLM}
+@article{liu2026jeveration,
+  title   = {JeVLM: System 1.5 Made Easy for VLMs},
+  author  = {Zhang, Shihua and Lu, Haiquan and Wang, Xinchao},
+  journal = {arXiv preprint arXiv:2612.04177},
+  year    = {2026}
 }
 ```
 
