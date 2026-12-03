@@ -215,7 +215,7 @@ We compare answer quality and inference latency across three VLM backbones on te
 If you find JeVLM useful for your research, please cite:
 
 ```bibtex
-@article{liu2026jeveration,
+@article{zhang2026jevlm,
   title   = {JeVLM: System 1.5 Made Easy for VLMs},
   author  = {Zhang, Shihua and Lu, Haiquan and Wang, Xinchao},
   journal = {arXiv preprint arXiv:2612.04177},
